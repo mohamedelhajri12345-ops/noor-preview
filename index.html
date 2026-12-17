@@ -23,10 +23,11 @@
   .hero{ background:var(--emerald); padding-top:18px; }
   .hero-inner{ padding:0 14px; }
   .arch-wrap{ position:relative; }
-  .arch{ display:block; width:100%; height:86px; }
+  .shape{ position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+  .arch{ display:none; }
   .panel{
-    background:var(--white); border-bottom-left-radius:26px; border-bottom-right-radius:26px;
-    padding:6px 18px 14px; text-align:center;
+    position:relative; background:transparent;
+    padding:92px 18px 20px; text-align:center;
   }
   .basmala{ font-size:12.5px; color:var(--muted); line-height:1.9; }
   .clock{
@@ -77,13 +78,23 @@
     <div class="hero">
       <div class="hero-inner">
         <div class="arch-wrap">
-          <svg class="arch" viewBox="0 0 384 86" preserveAspectRatio="none">
-            <!-- مسجد كامل: قبة + صومعة + هلال، مفتوح من الأسفل وملتحم باللوحة -->
-            <path d="M0,86 L0,54 C34,54 66,51 94,42 C112,25 148,12 192,12 C236,12 272,25 290,42 C318,51 350,54 384,54 L384,86 Z" fill="#FFFFFF"/>
-            <path d="M296,54 L296,26 C296,21 300,19 305,19 C310,19 314,21 314,26 L314,54 Z" fill="#FFFFFF"/>
-            <path d="M296,26 C296,20 300,16.5 305,16.5 C310,16.5 314,20 314,26 Z" fill="#FFFFFF"/>
+          <svg class="shape" viewBox="0 0 384 400" preserveAspectRatio="none">
+            <!-- شكل واحد متصل: قبة ناعمة تنزل جوانبها منحنية حتى الجدار، بلا كتف ولا زاوية حادة -->
+            <path fill="#FFFFFF" d="
+              M 30,400
+              C 10,400 0,390 0,372
+              L 0,118
+              C 0,96 14,84 34,80
+              C 62,74 84,62 100,48
+              C 122,26 154,14 192,14
+              C 230,14 262,26 284,48
+              C 300,62 322,74 350,80
+              C 370,84 384,96 384,118
+              L 384,372
+              C 384,390 374,400 354,400 Z"/>
+            <path fill="#FFFFFF" d="M296,64 L296,38 C296,32 300,30 305,30 C310,30 314,32 314,38 L314,72 Z"/>
             <path fill="#F2C14E" fill-rule="evenodd" d="M192,0 a7.6,7.6 0 1,0 0,15.2 a7.6,7.6 0 1,0 0,-15.2 z M196.6,2.4 a5.6,5.6 0 1,0 0,11.2 a5.6,5.6 0 1,0 0,-11.2 z"/>
-            <circle cx="305" cy="14.5" r="1.7" fill="#F2C14E"/>
+            <circle cx="305" cy="26" r="1.7" fill="#F2C14E"/>
           </svg>
           <div class="panel">
             <div class="basmala">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ</div>
